@@ -7,7 +7,7 @@ for Benchmark Construction Corporation (Notre-Dame-de-Grâce, Montréal).
 > website, and it is not affiliated with or endorsed by Benchmark Construction
 > Corporation. The site says so in a modal on load and in the footer.
 
-**Live:** https://parallellife.github.io/benchmark/
+**Live:** https://prxweb.github.io/benchmark/
 
 ## What's in here
 
