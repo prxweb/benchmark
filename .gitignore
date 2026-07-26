@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit API keys
+.env
+
+# Dev server runtime
+.devport
+.serve.log
+
+# QA artifacts
+temporary screenshots/
+
+# Photo-selection scratch (build-time only, not part of the site)
+picker.html
+.photo-candidates.json
+
+# Original camera-resolution project photos (~41 MB of build inputs).
+# photos/ holds the web-optimized copies the site actually serves.
+source-photos/
+
+# Internal build docs — kept local, deliberately not in the public repo.
+CLAUDE.md
+brand_assets/
+reviews.odt

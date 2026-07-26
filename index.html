@@ -1,0 +1,1585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benchmark Construction Corporation — Decks, Porches &amp; Renovations · Montréal</title>
+<meta name="description" content="Benchmark Construction Corporation — decks, galleries, exterior staircases, fences, cedar siding, concrete and interior renovations in Notre-Dame-de-Grâce, Montréal. The New Standard.">
+<link rel="icon" href="emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BENCHMARK CONSTRUCTION CORPORATION — theme tokens
+   Reskinned from garage-template-1. Palette sampled from Logo.png
+   (prep-assets.mjs logo-colors): #f0c040 #a07020 #d09030 #705010.
+   ALL themeable values live in this block.
+   ============================================================ */
+:root{
+  --gold:#c8a24c;             /* primary brand gold */
+  --gold-rgb:200,162,76;
+  --gold-bright:#e3c67f;      /* gold on dark surfaces */
+  --gold-pale:#f1e0b8;
+  --gold-deep:#8a6a28;        /* hover / active */
+  --gold-ink:#4d3a12;         /* gold text on light surfaces */
+  --focus-ring:#f1e0b8;
+
+  --ink:#14120e;              /* warm near-black */
+  --ink-2:#1c1913;
+  --ink-3:#262117;
+  --grey:#4a443b;             /* body text on light */
+  --muted:#8a8071;
+  --line:rgba(20,18,14,.11);
+  --line-gold:rgba(200,162,76,.28);
+  --bone:#f8f5ef;             /* light section bg */
+  --bone-2:#efe9dd;
+  --white:#ffffff;
+
+  --font-display:"Marcellus",Georgia,serif;
+  --font-body:"Jost",system-ui,sans-serif;
+
+  --wrap:1180px;
+  --nav-h:84px;
+  --radius:4px;               /* understated: near-square corners */
+  --radius-sm:3px;
+
+  /* layered, gold-tinted shadows (no flat shadow-md) */
+  --shadow-1:0 1px 2px rgba(20,18,14,.06), 0 12px 28px -18px rgba(var(--gold-rgb),.35);
+  --shadow-2:0 2px 8px rgba(20,18,14,.07), 0 26px 50px -24px rgba(var(--gold-rgb),.42);
+  --shadow-3:0 30px 80px -30px rgba(0,0,0,.7);
+
+  --ease:cubic-bezier(.2,.7,.2,1);
+
+  /* fine wood-grain veneer, generated (no image request) */
+  --grain:repeating-linear-gradient(90deg,
+      rgba(255,255,255,.022) 0px, rgba(255,255,255,.022) 1px,
+      rgba(0,0,0,.03) 1px, rgba(0,0,0,.03) 2px,
+      rgba(255,255,255,0) 2px, rgba(255,255,255,0) 7px);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-weight:300;
+  color:var(--grey);
+  background:var(--white);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+body.no-scroll{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+::selection{background:rgba(var(--gold-rgb),.3)}
+
+section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 26px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ============================================================
+   LOGO — Logo.png / emblem.png are used AS-IS (already transparent).
+   Both files carry a large transparent canvas margin; it is discounted
+   here in CSS with an overflow-hidden crop box, never by editing the
+   files. --w = intended width of the visible artwork.
+     Logo.png   1536x1024, art 591x551 @ x471 y227
+     emblem.png 1536x1024, art 334x446 @ x600 y250
+   ============================================================ */
+.logo-crop,.emblem-crop{position:relative;overflow:hidden;flex:0 0 auto;display:block}
+.logo-crop img,.emblem-crop img{position:absolute;max-width:none;height:auto}
+
+.logo-crop{--w:200px;width:var(--w);height:calc(var(--w) * .932367)}
+.logo-crop img{width:calc(var(--w) * 2.598957);left:calc(var(--w) * -.796935);top:calc(var(--w) * -.384089)}
+
+.emblem-crop{--w:44px;width:var(--w);height:calc(var(--w) * 1.335329)}
+.emblem-crop img{width:calc(var(--w) * 4.598802);left:calc(var(--w) * -1.796407);top:calc(var(--w) * -.748503)}
+
+/* ---------- shared type ---------- */
+.kicker{
+  font-family:var(--font-body);
+  text-transform:uppercase;
+  letter-spacing:.32em;
+  font-weight:500;
+  font-size:.72rem;
+  color:var(--gold-ink);
+  display:inline-flex;align-items:center;gap:.9em;
+}
+.kicker::before{content:"";width:30px;height:1px;background:var(--gold);display:inline-block}
+.kicker.center{justify-content:center}
+.kicker.center::after{content:"";width:30px;height:1px;background:var(--gold);display:inline-block}
+.kicker.on-dark{color:var(--gold-bright)}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.08;letter-spacing:-.01em;color:var(--ink);margin:0}
+.h-sect{font-size:clamp(1.95rem,4vw,3rem);letter-spacing:.005em}
+.on-dark .h-sect,.h-sect.on-dark{color:var(--bone)}
+.lead{font-size:1.03rem;color:var(--muted);max-width:60ch;font-weight:300}
+.section-head{display:flex;flex-direction:column;gap:16px;margin-bottom:52px}
+.section-head.center{align-items:center;text-align:center}
+.section-head.center .lead{margin-left:auto;margin-right:auto}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.7em;
+  font-family:var(--font-body);font-weight:500;text-transform:uppercase;letter-spacing:.16em;
+  font-size:.78rem;line-height:1;
+  padding:17px 30px;border-radius:var(--radius-sm);border:1px solid var(--gold);
+  background:var(--gold);color:#1a150a;cursor:pointer;
+  transition:transform .18s var(--ease),box-shadow .25s var(--ease),background-color .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease);
+  box-shadow:var(--shadow-1);
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-2);background:var(--gold-bright);border-color:var(--gold-bright)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--gold-pale);border-color:rgba(var(--gold-rgb),.55);box-shadow:none}
+.btn.ghost:hover{background:rgba(var(--gold-rgb),.12);border-color:var(--gold);color:#fff}
+.btn.dark{background:var(--ink);color:var(--gold-pale);border-color:var(--ink)}
+.btn.dark:hover{background:#000;color:var(--gold-bright);border-color:#000}
+
+/* ============================================================
+   NAV — fixed, transparent over the hero, solid once past it.
+   The brand logo fades in only after the hero scrolls away so the
+   mark is never on screen twice.
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  background:transparent;
+  border-bottom:1px solid transparent;
+  transition:background-color .35s var(--ease),border-color .35s var(--ease),backdrop-filter .35s var(--ease);
+}
+.nav::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,7,5,.55),transparent);
+  opacity:1;transition:opacity .35s var(--ease);
+}
+.nav.past-hero{background:rgba(20,18,14,.94);border-bottom-color:var(--line-gold);backdrop-filter:blur(12px) saturate(1.1)}
+.nav.past-hero::before{opacity:0}
+.nav-inner{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1}
+
+/* The full Logo.png lockup is near-square (591x551) and cannot fit a horizontal
+   nav bar legibly, so the nav uses emblem.png — the same mark without the
+   wordmark — beside typeset text. Both files are still used unmodified. */
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap;flex:0 0 auto;
+  opacity:0;visibility:hidden;transform:translateY(-6px);
+  transition:opacity .45s var(--ease),transform .45s var(--ease),visibility .45s}
+.nav.past-hero .brand{opacity:1;visibility:visible;transform:none}
+.brand:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:2px}
+.nav .emblem-crop{--w:34px}
+.brand .wordmark{display:flex;flex-direction:column;line-height:1}
+.brand .wordmark .l1{font-family:var(--font-display);font-size:1.32rem;text-transform:uppercase;letter-spacing:.18em;color:var(--bone);white-space:nowrap}
+.brand .wordmark .l2{font-family:var(--font-body);font-weight:300;font-size:.52rem;text-transform:uppercase;letter-spacing:.16em;color:var(--gold-bright);white-space:nowrap;margin-top:6px}
+
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{
+  font-family:var(--font-body);font-weight:400;text-transform:uppercase;letter-spacing:.18em;
+  font-size:.74rem;color:#e9e3d6;padding:11px 15px;border-radius:2px;position:relative;
+  transition:color .2s var(--ease);
+}
+.nav-links a::after{content:"";position:absolute;left:15px;right:15px;bottom:5px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease)}
+.nav-links a:hover{color:var(--gold-bright)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+
+.nav-actions{display:flex;align-items:center;gap:16px;flex:0 0 auto}
+.nav-phone{display:inline-flex;align-items:center;gap:9px;color:#fff;font-family:var(--font-body);font-weight:400;font-size:.94rem;letter-spacing:.06em;white-space:nowrap;transition:color .2s var(--ease)}
+.nav-phone svg{color:var(--gold)}
+.nav-phone:hover{color:var(--gold-bright)}
+.nav-phone:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.lang-toggle{
+  display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(var(--gold-rgb),.45);
+  color:var(--gold-pale);border-radius:2px;padding:8px 13px;font-family:var(--font-body);font-weight:500;letter-spacing:.16em;
+  font-size:.7rem;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s;text-transform:uppercase;min-height:36px;
+}
+.lang-toggle:hover{border-color:var(--gold);background:var(--gold);color:#1a150a}
+.lang-toggle:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;background:transparent;border:0;cursor:pointer;padding:11px}
+.hamburger span{height:1.5px;width:100%;background:var(--gold-pale);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.hamburger:focus-visible{outline:1px solid var(--gold);outline-offset:2px;border-radius:3px}
+
+/* mobile menu — top-level element, no transformed/filtered ancestor */
+.mobile-menu{
+  position:fixed;inset:0;z-index:70;background:#0e0c09;
+  display:flex;flex-direction:column;padding:calc(var(--nav-h) + 14px) 28px 34px;
+  transform:translateX(100%);transition:transform .34s var(--ease);visibility:hidden;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+}
+.mobile-menu::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background:var(--grain)}
+.mobile-menu.open{transform:none;visibility:visible}
+.mobile-menu > *{position:relative;z-index:1}
+.mobile-menu .mm-mark{align-self:flex-start;margin-bottom:20px}
+.mobile-menu .mm-mark .emblem-crop{--w:38px}
+.mobile-menu .mm-close{position:absolute;top:18px;right:18px;width:46px;height:46px;background:transparent;border:1px solid rgba(var(--gold-rgb),.4);border-radius:2px;color:var(--gold-pale);font-size:1.4rem;cursor:pointer;line-height:1;z-index:2}
+.mobile-menu .mm-close:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.mobile-menu a.mm-link{font-family:var(--font-display);font-weight:400;letter-spacing:.03em;font-size:1.55rem;color:var(--bone);padding:15px 0;border-bottom:1px solid rgba(var(--gold-rgb),.16)}
+.mobile-menu a.mm-link:active{color:var(--gold-bright)}
+.mobile-menu .mm-foot{margin-top:auto;display:flex;flex-direction:column;gap:16px;padding-top:24px}
+.mobile-menu .mm-foot .nav-phone{font-size:1.2rem}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;min-height:100svh;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--ink);padding-top:var(--nav-h)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.hero-scrim{position:absolute;inset:0;
+  background:
+    radial-gradient(130% 95% at 50% 42%, rgba(var(--gold-rgb),.10), transparent 58%),
+    radial-gradient(85% 62% at 50% 88%, rgba(10,8,5,.72), transparent 62%),
+    linear-gradient(180deg, rgba(10,8,5,.80) 0%, rgba(10,8,5,.50) 30%, rgba(10,8,5,.72) 62%, rgba(10,8,5,.93) 100%);
+}
+.hero-tint{position:absolute;inset:0;background:#5a3d12;mix-blend-mode:multiply;opacity:.16;pointer-events:none}
+.hero-noise{position:absolute;inset:0;opacity:.4;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero .wrap{position:relative;z-index:2;padding-top:30px;padding-bottom:44px}
+.hero-inner{max-width:820px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero .logo-crop{--w:clamp(215px,32vw,420px)}
+.hero-rule{width:88px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px 0 0}
+.hero .tagline{font-family:var(--font-body);font-weight:300;text-transform:uppercase;letter-spacing:.42em;font-size:clamp(.64rem,1.5vw,.78rem);color:var(--gold-pale);margin:20px 0 0;padding-left:.42em}
+.hero p.sub{color:rgba(248,245,239,.92);font-size:clamp(1rem,1.4vw,1.12rem);max-width:52ch;margin:18px 0 0;font-weight:300;text-shadow:0 1px 16px rgba(8,6,4,.7)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;justify-content:center}
+.hero-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 40px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(var(--gold-rgb),.22);width:100%;max-width:760px}
+.hero-trust .t{display:flex;align-items:center;gap:11px;color:#fff;text-align:left}
+.hero-trust .t svg{color:var(--gold);flex:0 0 auto}
+.hero-trust .t b{font-family:var(--font-body);font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;display:block}
+.hero-trust .t span{font-size:.82rem;color:rgba(248,245,239,.62);font-weight:300}
+
+.hero-scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;color:rgba(var(--gold-rgb),.75);display:grid;place-items:center;animation:bob 2.6s var(--ease) infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* sample stamp */
+.stamp{position:absolute;top:calc(var(--nav-h) + 26px);right:32px;z-index:3;transform:rotate(7deg);
+  border:1px solid rgba(var(--gold-rgb),.75);color:var(--gold-pale);border-radius:2px;padding:9px 20px;pointer-events:none;
+  font-family:var(--font-body);font-weight:400;text-transform:uppercase;letter-spacing:.28em;font-size:clamp(.6rem,.5rem + .35vw,.72rem);
+  background:rgba(20,18,14,.42);backdrop-filter:blur(2px);box-shadow:0 10px 26px -14px rgba(0,0,0,.6);
+}
+
+/* ============================================================
+   ABOUT (light)
+   ============================================================ */
+.about{background:var(--bone);padding:104px 0;position:relative}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.about-copy p{margin:0 0 18px;font-size:1.05rem;color:var(--grey)}
+.about-copy p strong{color:var(--ink);font-weight:500}
+.about-figure{position:relative}
+.about-figure .frame{position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow-2)}
+.about-figure .frame img{width:100%;height:clamp(340px,42vw,470px);object-fit:cover}
+.about-figure .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(90,61,18,.22),transparent 55%);mix-blend-mode:multiply;pointer-events:none}
+.about-figure .frame::before{content:"";position:absolute;inset:12px;border:1px solid rgba(var(--gold-rgb),.45);z-index:2;pointer-events:none}
+.about-figure .plate{position:absolute;left:-18px;bottom:-18px;background:var(--ink);color:var(--gold-pale);padding:20px 26px;border-radius:var(--radius);box-shadow:var(--shadow-2);z-index:3;max-width:74%}
+.about-figure .plate .n{font-family:var(--font-display);font-size:1.7rem;color:var(--gold-bright);line-height:1}
+.about-figure .plate .l{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.24em;color:#a99a7e;margin-top:6px;font-weight:400}
+
+.about-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px}
+.about-card{background:var(--white);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:var(--radius);padding:28px 26px;transition:transform .22s var(--ease),box-shadow .28s var(--ease)}
+.about-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-2)}
+.about-card .ico{width:44px;height:44px;border-radius:2px;display:grid;place-items:center;background:rgba(var(--gold-rgb),.12);color:var(--gold-deep);margin-bottom:16px}
+.about-card h3{font-size:1.2rem;margin-bottom:6px}
+.about-card p{margin:0;font-size:.95rem;color:var(--muted)}
+
+/* ============================================================
+   SERVICES (dark)
+   ============================================================ */
+.services{background:var(--ink);color:#c4bbab;padding:104px 0;position:relative;overflow:hidden}
+.services::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background:var(--grain)}
+.services::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(80% 60% at 50% 0%, rgba(var(--gold-rgb),.10), transparent 60%)}
+.services .wrap{position:relative;z-index:1}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(var(--gold-rgb),.18);border:1px solid rgba(var(--gold-rgb),.18);border-radius:var(--radius);overflow:hidden}
+.svc{
+  background:var(--ink-2);padding:34px 30px;position:relative;overflow:hidden;
+  transition:background-color .28s var(--ease);
+}
+.svc::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .34s var(--ease)}
+.svc:hover{background:var(--ink-3)}
+.svc:hover::after{transform:scaleX(1)}
+.svc .svc-num{font-family:var(--font-body);font-size:.68rem;letter-spacing:.24em;color:rgba(var(--gold-rgb),.65);display:block;margin-bottom:14px}
+.svc .svc-ico{width:44px;height:44px;display:grid;place-items:center;color:var(--gold);margin-bottom:14px;margin-left:-6px}
+.svc h3{font-size:1.24rem;color:var(--bone);margin-bottom:8px}
+.svc p{margin:0;font-size:.94rem;color:#8f8676;font-weight:300}
+
+/* ============================================================
+   WOOD BAND
+   ============================================================ */
+.band{position:relative;padding:96px 0;overflow:hidden;background:#100e0a;text-align:center;color:var(--bone)}
+.band-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.band::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 110% at 50% 50%, rgba(16,14,10,.35), rgba(16,14,10,.9) 78%)}
+.band .wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.band .emblem-crop{--w:58px;margin-bottom:26px}
+.band h2{font-size:clamp(1.7rem,3.4vw,2.6rem);color:var(--bone);max-width:20ch}
+.band .band-sub{color:rgba(248,245,239,.7);font-size:1.02rem;max-width:56ch;margin:18px 0 0;font-weight:300}
+.band .btn{margin-top:32px}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+.gallery{background:var(--bone);padding:104px 0}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery-grid figure{margin:0;position:relative;overflow:hidden;border-radius:var(--radius);background:#15120d}
+/* 14 photos into a 4-col grid: the last two run wide so the final row is full.
+   Only at 4 columns — below that the grid is uniform and stays balanced. */
+@media (min-width:1001px){
+  .gallery-grid figure.g-wide{grid-column:span 2}
+  .gallery-grid figure.g-wide .g-open{aspect-ratio:8/3}
+}
+.g-open{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius)}
+.g-open img{width:100%;height:100%;object-fit:cover;transition:transform .55s var(--ease),opacity .3s}
+.g-open::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,7,.62),transparent 58%);opacity:.55;transition:opacity .3s;pointer-events:none}
+.g-open::before{content:"";position:absolute;inset:0;border:1px solid rgba(var(--gold-rgb),0);z-index:2;transition:border-color .3s;pointer-events:none;border-radius:var(--radius)}
+.g-open:hover img,.g-open:focus-visible img{transform:scale(1.05)}
+.g-open:hover::after{opacity:.85}
+.g-open:hover::before,.g-open:focus-visible::before{border-color:rgba(var(--gold-rgb),.6)}
+.g-open:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.g-open .g-cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:3;color:var(--bone);font-size:.82rem;font-weight:300;text-align:left;letter-spacing:.02em;
+  opacity:0;transform:translateY(8px);transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.g-open:hover .g-cap,.g-open:focus-visible .g-cap{opacity:1;transform:none}
+.gallery-note{margin:28px 0 0;text-align:center;font-size:.82rem;color:var(--muted);letter-spacing:.06em}
+
+/* ---------- lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(8,6,4,.975);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:64px 20px 78px;opacity:1;transition:opacity .25s var(--ease)}
+.lightbox[hidden]{display:none}
+.lightbox.closing{opacity:0}
+.lb-stage{position:relative;max-width:min(1180px,100%);max-height:100%;display:flex;align-items:center;justify-content:center}
+.lb-img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:var(--radius);box-shadow:var(--shadow-3);background:#15120d}
+.lb-cap{position:absolute;left:0;right:0;bottom:-46px;text-align:center;color:var(--bone);font-size:.9rem;font-weight:300;letter-spacing:.03em}
+.lb-count{position:absolute;top:18px;left:22px;color:rgba(var(--gold-rgb),.85);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;z-index:2}
+.lb-btn{
+  position:absolute;z-index:3;width:52px;height:52px;border-radius:2px;
+  background:rgba(20,18,14,.6);border:1px solid rgba(var(--gold-rgb),.4);color:var(--gold-pale);
+  display:grid;place-items:center;cursor:pointer;
+  /* colour-only hover: arrows must never move (QA asserts arrow stability) */
+  transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
+}
+.lb-btn:hover{background:var(--gold);border-color:var(--gold);color:#1a150a}
+.lb-btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.lb-close{top:16px;right:18px}
+.lb-prev{left:18px;top:50%;margin-top:-26px}
+.lb-next{right:18px;top:50%;margin-top:-26px}
+
+/* ============================================================
+   REVIEWS
+   ============================================================ */
+.reviews{background:var(--white);padding:104px 0}
+/* one-review-wide carousel — browse sideways rather than stacking a tall grid */
+.rev-carousel{max-width:660px;margin:0 auto;position:relative}
+.rev-track{
+  display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-width:none;-ms-overflow-style:none;
+  padding:5px;margin:-5px;   /* room for the card's hover lift + focus ring */
+}
+.rev-track::-webkit-scrollbar{display:none}
+.rev-track .review{flex:0 0 100%;scroll-snap-align:center;min-width:0}
+.rev-track:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:var(--radius)}
+
+.rev-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:28px}
+.rev-nav{
+  width:44px;height:44px;border-radius:2px;flex:0 0 auto;
+  background:transparent;border:1px solid var(--line-gold);color:var(--gold-ink);
+  display:grid;place-items:center;cursor:pointer;
+  transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
+}
+.rev-nav:hover{background:var(--gold);border-color:var(--gold);color:#1a150a}
+.rev-nav:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rev-dots{display:flex;align-items:center;gap:10px}
+.rev-dots button{
+  width:8px;height:8px;padding:0;border-radius:50%;border:0;cursor:pointer;background:rgba(20,18,14,.18);
+  transition:background-color .22s var(--ease),transform .22s var(--ease);
+}
+.rev-dots button:hover{background:rgba(var(--gold-rgb),.6)}
+.rev-dots button[aria-current="true"]{background:var(--gold);transform:scale(1.4)}
+.rev-dots button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+.review{
+  background:var(--bone);border:1px solid var(--line);border-radius:var(--radius);padding:30px 30px 26px;
+  display:flex;flex-direction:column;position:relative;transition:box-shadow .28s var(--ease),transform .22s var(--ease);
+}
+.review:hover{box-shadow:var(--shadow-2);transform:translateY(-3px)}
+.review .quote-mark{font-family:var(--font-display);font-size:3.4rem;line-height:.62;color:var(--gold);opacity:.55;height:26px}
+.review .stars{display:flex;gap:4px;margin:12px 0 14px;color:var(--gold)}
+.review-text{font-size:1rem;color:var(--grey);overflow:hidden;font-weight:300}
+.review-text.clamped{display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical}
+.review .readmore{align-self:flex-start;margin-top:12px;background:transparent;border:0;color:var(--gold-ink);
+  font-family:var(--font-body);font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;cursor:pointer;padding:6px 0;display:inline-flex;align-items:center;gap:8px}
+.review .readmore:hover{color:var(--gold-deep)}
+.review .readmore:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.review .readmore svg{transition:transform .2s var(--ease)}
+.review.open .readmore svg{transform:rotate(180deg)}
+.review-foot{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);display:flex;align-items:center;gap:13px}
+.review-foot .av{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--gold-bright);display:grid;place-items:center;font-family:var(--font-display);font-size:1.05rem;flex:0 0 auto}
+.review-foot .who{display:flex;flex-direction:column;line-height:1.3}
+.review-foot .who b{font-family:var(--font-body);font-weight:500;font-size:.86rem;color:var(--ink);text-transform:uppercase;letter-spacing:.1em}
+.review-foot .who span{font-size:.76rem;color:var(--muted);font-weight:300}
+.review-foot .g{margin-left:auto;flex:0 0 auto;opacity:.9}
+
+/* ============================================================
+   CONTACT (dark, over a Montréal streetscape)
+   ============================================================ */
+.contact{background:var(--ink);color:#c4bbab;padding:104px 0;position:relative;overflow:hidden}
+.contact-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.contact::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(80% 90% at 88% 6%, rgba(var(--gold-rgb),.13), transparent 55%),
+    linear-gradient(180deg, rgba(20,18,14,.9), rgba(20,18,14,.96));
+}
+.contact .wrap{position:relative;z-index:2}
+.contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:start}
+.contact-info .lead{color:#988f7f}
+.contact-rows{margin-top:30px;display:flex;flex-direction:column}
+.crow{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-bottom:1px solid rgba(var(--gold-rgb),.16)}
+.crow .ico{width:42px;height:42px;flex:0 0 auto;border-radius:2px;display:grid;place-items:center;background:rgba(var(--gold-rgb),.12);color:var(--gold)}
+.crow .ct{min-width:0}
+.crow .ct .lbl{font-family:var(--font-body);font-weight:400;text-transform:uppercase;letter-spacing:.24em;font-size:.64rem;color:#8c8271}
+.crow .ct .val{color:var(--bone);font-size:1.02rem;font-weight:300}
+.crow .ct a.val{transition:color .2s var(--ease)}
+.crow .ct a.val:hover{color:var(--gold-bright)}
+.crow .ct .val.nowrap{white-space:nowrap}
+.crow .ct .dir{color:var(--gold);font-size:.68rem;font-family:var(--font-body);font-weight:500;text-transform:uppercase;letter-spacing:.16em;display:inline-block;margin-top:5px;transition:color .2s}
+.crow .ct .dir:hover{color:var(--gold-bright)}
+.crow .ct .dir:focus-visible,.crow .ct a.val:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.hours-list{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+.hours-list .hrow{display:flex;gap:14px;justify-content:space-between;max-width:300px;font-size:.98rem;color:var(--bone);font-weight:300}
+.hours-list .hrow span:last-child{white-space:nowrap;color:#b3a892}
+
+.form-card{background:linear-gradient(165deg,rgba(38,33,23,.96),rgba(20,18,14,.96));border:1px solid rgba(var(--gold-rgb),.22);border-radius:var(--radius);padding:34px 32px;box-shadow:var(--shadow-3)}
+.form-card h3{color:var(--bone);font-size:1.4rem;margin-bottom:22px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:var(--font-body);font-weight:400;text-transform:uppercase;letter-spacing:.2em;font-size:.64rem;color:#a1977f;margin-bottom:8px}
+.field input,.field textarea{
+  width:100%;background:rgba(10,9,6,.7);border:1px solid rgba(var(--gold-rgb),.22);border-radius:var(--radius-sm);
+  color:var(--bone);font-family:var(--font-body);font-weight:300;font-size:1rem;padding:13px 14px;transition:border-color .18s,box-shadow .18s;
+}
+.field input::placeholder,.field textarea::placeholder{color:#655c4a}
+.field input:focus,.field textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.18)}
+.field textarea{resize:vertical;min-height:118px}
+.form-card .btn{width:100%;margin-top:4px}
+.form-note{margin:14px 0 0;font-size:.76rem;color:#7d7462;text-align:center;font-weight:300}
+.form-success{display:none;background:rgba(var(--gold-rgb),.1);border:1px solid rgba(var(--gold-rgb),.5);border-radius:var(--radius-sm);padding:16px 18px;color:var(--bone);font-size:.96rem;margin-top:4px;font-weight:300}
+.form-success.show{display:block}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{background:#0c0a07;color:#867d6c;padding:66px 0 26px;position:relative}
+.site-footer::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;background:var(--grain)}
+.site-footer .wrap{position:relative;z-index:1}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1.1fr;gap:40px;align-items:start}
+.footer-brand .logo-crop{--w:180px;margin-bottom:20px}
+.footer-brand p{font-size:.92rem;color:#867d6c;max-width:38ch;margin:0;font-weight:300}
+.footer-col h4{font-family:var(--font-body);font-weight:500;text-transform:uppercase;letter-spacing:.24em;font-size:.68rem;color:var(--gold-bright);margin:0 0 18px}
+.footer-col a,.footer-col p{display:block;color:#9a917f;font-size:.94rem;margin:0 0 11px;transition:color .18s;font-weight:300}
+.footer-col a:hover{color:var(--gold-bright)}
+.footer-col a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.footer-bottom{margin-top:48px;padding-top:22px;border-top:1px solid rgba(var(--gold-rgb),.16);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;font-size:.76rem;font-weight:300}
+.footer-bottom .preview-note{color:#b3a892}
+.footer-bottom .preview-note b{color:var(--gold-bright);font-weight:500}
+.footer-credits{margin-top:14px;font-size:.68rem;color:#5f5849;line-height:1.6}
+.footer-credits a{text-decoration:underline;text-underline-offset:2px}
+.footer-credits a:hover{color:#8f8676}
+
+/* ============================================================
+   DISCLAIMER MODAL
+   ============================================================ */
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(8,7,5,.84);display:flex;align-items:center;justify-content:center;padding:20px;opacity:1;transition:opacity .25s var(--ease)}
+.modal-backdrop[hidden]{display:none}
+.modal-backdrop.closing{opacity:0}
+.modal{
+  width:100%;max-width:540px;max-height:calc(100vh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bone);border-radius:var(--radius);box-shadow:var(--shadow-3);position:relative;
+}
+.modal-top{background:var(--ink);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:2}
+.modal-top .emblem-crop{--w:30px}
+.modal-top-right{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.modal-langs{display:flex;gap:3px;background:rgba(var(--gold-rgb),.12);border-radius:2px;padding:3px}
+.modal-langs button{background:transparent;border:0;color:#b3a892;font-family:var(--font-body);font-weight:500;letter-spacing:.14em;font-size:.68rem;padding:7px 12px;border-radius:2px;cursor:pointer;text-transform:uppercase;transition:background-color .18s,color .18s;min-height:32px}
+.modal-langs button[aria-pressed="true"]{background:var(--gold);color:#1a150a}
+.modal-langs button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.modal-body{padding:30px 30px 28px}
+.modal-body .m-eyebrow{font-family:var(--font-body);font-weight:400;text-transform:uppercase;letter-spacing:.28em;font-size:.64rem;color:var(--gold-ink);margin-bottom:14px}
+.modal-body h2{font-size:1.6rem;color:var(--ink);margin-bottom:14px;line-height:1.12}
+.modal-body p{margin:0 0 16px;color:var(--grey);font-size:.98rem;font-weight:300}
+.modal-body p b{color:var(--ink);font-weight:500}
+.modal-body .m-cta-note{font-size:.86rem;color:var(--muted);margin-bottom:22px;padding-top:14px;border-top:1px solid var(--line)}
+.modal-body .m-cta-note a{color:var(--gold-ink);text-decoration:underline;text-underline-offset:2px}
+.modal-body .m-cta-note a:hover{color:var(--gold-deep)}
+.modal .modal-close{width:38px;height:38px;flex:0 0 auto;border-radius:2px;border:1px solid rgba(var(--gold-rgb),.35);background:transparent;color:var(--gold-pale);font-size:1.3rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background-color .18s,color .18s}
+.modal .modal-close:hover{background:var(--gold);color:#1a150a}
+.modal .modal-close:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.modal-body .btn{width:100%}
+
+/* ============================================================
+   REVEAL / MOTION
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1000px){
+  :root{--nav-h:70px}
+  .nav .emblem-crop{--w:29px}
+  .brand .wordmark .l1{font-size:1.16rem}
+  /* scoped to .nav so the phone link inside the mobile menu stays visible */
+  .nav .nav-links,.nav .nav-phone{display:none}
+  .hamburger{display:flex}
+  .about-grid{grid-template-columns:1fr;gap:44px}
+  .about-figure .plate{left:auto;right:16px;bottom:-16px}
+  .about-cards{grid-template-columns:1fr;gap:16px;margin-top:44px}
+  .contact-grid{grid-template-columns:1fr;gap:38px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  .footer-brand{grid-column:1/-1}
+}
+/* Short viewports (landscape phones): compress the mobile menu so every link
+   and the footer CTA stay on-screen; overflow-y is the fallback. */
+@media (max-height:560px){
+  .mobile-menu{padding:calc(var(--nav-h) + 4px) 26px 16px}
+  .mobile-menu .mm-mark{display:none}
+  .mobile-menu a.mm-link{font-size:1.05rem;padding:7px 0;line-height:1.2}
+  .mobile-menu .mm-close{top:12px}
+  .mobile-menu .mm-foot{margin-top:12px;padding-top:12px;gap:10px}
+  .mobile-menu .mm-foot .nav-phone{font-size:1rem}
+  .mobile-menu .mm-foot .btn{padding:13px 22px}
+  .modal-body{padding:20px 22px 20px}
+  .modal-body h2{font-size:1.3rem;margin-bottom:10px}
+  .modal-body p{font-size:.9rem;margin-bottom:12px}
+  .modal-body .m-cta-note{font-size:.78rem;margin-bottom:16px;padding-top:10px}
+  .modal-body .m-eyebrow{margin-bottom:8px}
+}
+@media (max-width:720px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .form-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:28px}
+  .about,.services,.reviews,.gallery,.contact{padding:70px 0}
+  .band{padding:70px 0}
+  .section-head{margin-bottom:36px}
+  .hero .wrap{padding-top:30px;padding-bottom:80px}
+  .hero-trust{gap:14px 26px;margin-top:34px;padding-top:22px}
+  .hero-trust .t{flex:1 1 100%;justify-content:center}
+  .hero .tagline{letter-spacing:.26em;font-size:.58rem;padding-left:.26em}
+  .stamp{top:auto;bottom:20px;right:16px;letter-spacing:.2em;padding:7px 14px}
+  .hero-scroll{display:none}
+  .form-card{padding:26px 22px}
+  .about-figure .frame img{height:300px}
+  .lb-btn{width:44px;height:44px}
+  .lb-prev{left:8px;margin-top:-22px}
+  .lb-next{right:8px;margin-top:-22px}
+  .lightbox{padding:56px 12px 72px}
+  .lb-cap{bottom:-40px;font-size:.82rem;padding:0 8px}
+}
+@media (max-width:560px){
+  .services-grid{grid-template-columns:1fr}
+  .footer-brand .logo-crop{--w:150px}
+  .hours-list .hrow{max-width:none}
+}
+@media (max-width:380px){
+  .wrap{padding:0 20px}
+  .nav .emblem-crop{--w:26px}
+  .brand{gap:9px}
+  .brand .wordmark .l1{font-size:1.05rem;letter-spacing:.14em}
+  .brand .wordmark .l2{font-size:.46rem;letter-spacing:.12em}
+  .btn{padding:15px 22px;font-size:.72rem;letter-spacing:.12em}
+}
+/* short landscape phones: keep hero content clear of the fixed nav */
+@media (max-height:520px) and (orientation:landscape){
+  .hero{min-height:0;padding-top:var(--nav-h)}
+  .hero .wrap{padding-top:22px;padding-bottom:30px}
+  .hero .logo-crop{--w:clamp(150px,20vw,220px)}
+  .hero-rule{margin-top:20px}
+  .hero .tagline{margin-top:14px}
+  .hero p.sub{margin-top:12px;font-size:.94rem}
+  .hero-cta{margin-top:20px}
+  .hero-trust{margin-top:24px;padding-top:16px;gap:10px 26px}
+  .hero-trust .t{flex:0 1 auto}
+  .stamp{top:calc(var(--nav-h) + 8px);bottom:auto}
+  .lb-img{max-height:calc(100vh - 110px)}
+  .lightbox{padding:48px 56px 44px}
+  .lb-cap{bottom:-32px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.svc,.g-open img,.review,.about-card,.hero-scroll{transition:none;animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" id="navBrand" aria-label="Benchmark Construction Corporation — home">
+      <!-- emblem.png used AS-IS; transparent canvas padding discounted by .emblem-crop -->
+      <span class="emblem-crop"><img src="emblem.png" alt="" decoding="async"></span>
+      <span class="wordmark" aria-hidden="true">
+        <span class="l1">Benchmark</span>
+        <span class="l2">Construction Corporation</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#gallery" data-i18n="nav_gallery">Projects</a>
+      <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-phone" href="tel:+15146274777" aria-label="Call Benchmark Construction Corporation at 514 627-4777">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        514 627-4777
+      </a>
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language to French">FR</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<span id="top"></span>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="mm-close" id="mmClose" aria-label="Close menu">&times;</button>
+  <span class="mm-mark"><span class="emblem-crop"><img src="emblem.png" alt="" decoding="async"></span></span>
+  <a href="#about" class="mm-link" data-i18n="nav_about">About</a>
+  <a href="#services" class="mm-link" data-i18n="nav_services">Services</a>
+  <a href="#gallery" class="mm-link" data-i18n="nav_gallery">Projects</a>
+  <a href="#reviews" class="mm-link" data-i18n="nav_reviews">Reviews</a>
+  <a href="#contact" class="mm-link" data-i18n="nav_contact">Contact</a>
+  <div class="mm-foot">
+    <a class="nav-phone" href="tel:+15146274777">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+      514 627-4777
+    </a>
+    <a href="#contact" class="btn mm-book" data-i18n="cta_quote">Request an estimate</a>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <!-- Hero image: client-supplied (nice.jpg → photos/hero.jpg) -->
+  <img class="hero-img" src="photos/hero.jpg" alt="Cedar deck and terrace built by Benchmark Construction, lit at dusk" fetchpriority="high">
+  <div class="hero-scrim"></div>
+  <div class="hero-tint"></div>
+  <div class="hero-noise"></div>
+  <div class="stamp" data-i18n="stamp">Sample site</div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <h1 class="sr-only" data-i18n="hero_h1">Benchmark Construction Corporation — decks, galleries, staircases and renovations in Montréal</h1>
+      <!-- Logo.png used AS-IS -->
+      <span class="logo-crop"><img src="Logo.png" alt="Benchmark Construction Corporation — The New Standard" fetchpriority="high"></span>
+      <span class="hero-rule" aria-hidden="true"></span>
+      <p class="tagline" data-i18n="hero_tagline">Decks · Galleries · Renovations · Montréal</p>
+      <p class="sub" data-i18n="hero_sub">Decks, porches, staircases and renovations built to last — by a Montréal team that shows up when it says it will, and finishes what it starts.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn" data-i18n="cta_quote">Request an estimate</a>
+        <a href="#gallery" class="btn ghost" data-i18n="cta_work">See our work</a>
+      </div>
+      <div class="hero-trust">
+        <div class="t">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.3l6.1-.7L12 2z"/></svg>
+          <div><b data-i18n="trust1_t">5-star rated</b><span data-i18n="trust1_s">On Google reviews</span></div>
+        </div>
+        <div class="t">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7.5-4 7.5-9.5V5.5L12 2.5 4.5 5.5v7c0 5.5 7.5 9.5 7.5 9.5z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg>
+          <div><b data-i18n="trust2_t">On schedule</b><span data-i18n="trust2_s">Finished when promised</span></div>
+        </div>
+        <div class="t">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8.5L12 4l7 4.5V21"/><path d="M10 21v-6h4v6"/></svg>
+          <div><b data-i18n="trust3_t">Interior &amp; exterior</b><span data-i18n="trust3_s">One team, whole job</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="hero-scroll" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+  </span>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <span class="kicker" data-i18n="about_kicker">About us</span>
+        <h2 class="h-sect" style="margin-top:18px" data-i18n="about_h">The new standard</h2>
+        <div style="margin-top:22px">
+          <p data-i18n="about_p1"><strong>Benchmark Construction Corporation</strong> builds and renovates the parts of a Montréal home that take the most weather and the most use — decks and back galleries, front porches, exterior staircases and railings, fences, cedar siding and concrete.</p>
+          <p data-i18n="about_p2">We work the way our clients say they want to be treated: a clear estimate before anything starts, honest advice on materials, one team on site from first cut to final coat, and a jobsite swept clean at the end of every day.</p>
+          <p data-i18n="about_p3">Inside the house we take on the same kind of work — renovations, bathrooms, stairs and finish carpentry. Whatever the job, the standard doesn't change.</p>
+        </div>
+      </div>
+      <div class="about-figure reveal">
+        <div class="frame">
+          <!-- Unsplash — "brown wooden plank" by Yasemin K. (approved) -->
+          <img src="https://images.unsplash.com/photo-1609616039085-3e1b4e7084b6?ixid=M3w5NjAxNTF8MHwxfHNlYXJjaHwzfHxjZWRhciUyMHdvb2QlMjBwbGFua3MlMjBzdGFjayUyMGx1bWJlcnxlbnwwfDB8fHwxNzg1MDkwNTM2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=80" alt="Close-up of clean cedar planks" loading="lazy">
+        </div>
+        <div class="plate">
+          <span class="n" data-i18n="plate_n">Built to last</span>
+          <span class="l" data-i18n="plate_l">Materials chosen with you</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-cards">
+      <div class="about-card reveal">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+        <h3 data-i18n="ac1_t">A clear estimate</h3>
+        <p data-i18n="ac1_p">You know the scope, the materials and the price before we start — no surprises halfway through.</p>
+      </div>
+      <div class="about-card reveal">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v5l3.2 2"/></svg></span>
+        <h3 data-i18n="ac2_t">On schedule</h3>
+        <p data-i18n="ac2_p">We commit to a timeline and stick to it, and we keep you posted while the work is under way.</p>
+      </div>
+      <div class="about-card reveal">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 6.5l-9 9-3.5-3.5"/><path d="M3.5 12.5l3.5 3.5"/><path d="M11 20l9-9"/></svg></span>
+        <h3 data-i18n="ac3_t">Finished properly</h3>
+        <p data-i18n="ac3_p">Meticulous detail work and a site cleaned up at the end — the finish is the part you live with.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="kicker center on-dark" data-i18n="svc_kicker">What we build</span>
+      <h2 class="h-sect on-dark" data-i18n="svc_h">Our services</h2>
+      <p class="lead" style="color:#8f8676" data-i18n="svc_sub">Exterior structures, concrete and interior renovation — planned, built and finished by the same team.</p>
+    </div>
+    <div class="services-grid">
+      <article class="svc reveal">
+        <span class="svc-num">01</span>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h20M2 13h20M2 17h20"/><path d="M6 9v12M18 9v12"/><path d="M2 9l10-5 10 5"/></svg></span>
+        <h3 data-i18n="s1_t">Decks &amp; Terraces</h3>
+        <p data-i18n="s1_p">New builds and full rebuilds in cedar, pressure-treated or composite — framed square and finished clean.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-num">02</span>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l9-6 9 6v11"/><path d="M3 21h18"/><path d="M8 21v-6h8v6"/><path d="M3 13h18"/></svg></span>
+        <h3 data-i18n="s2_t">Porches &amp; Galleries</h3>
+        <p data-i18n="s2_p">Front porches and back galleries rebuilt from the structure up, matched to the character of the house.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-num">03</span>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4V4"/><path d="M3 20V9"/><path d="M21 20H3"/></svg></span>
+        <h3 data-i18n="s3_t">Staircases &amp; Railings</h3>
+        <p data-i18n="s3_p">Exterior stairs and railings built to code, level and solid underfoot for every Montréal winter.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-num">04</span>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h6v7H5z"/><path d="M8 10v6"/><path d="M6.5 16h3v5h-3z"/><path d="M14 6h6M14 10h6M14 14h6M14 18h6"/></svg></span>
+        <h3 data-i18n="s4_t">Sanding, Staining &amp; Painting</h3>
+        <p data-i18n="s4_p">Tired decks, railings and porch floors sanded back and refinished — the cheapest way to buy years.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-num">05</span>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 12h18M3 16h18"/><path d="M6 5v15M18 5v15"/></svg></span>
+        <h3 data-i18n="s5_t">Fences &amp; Privacy Screens</h3>
+        <p data-i18n="s5_p">Horizontal cedar fencing, gates and privacy panels that close in a yard without closing out the light.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-num">06</span>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5v13H2z"/><path d="M2 12h20M2 16h20"/><path d="M7 8v13M12 8v13M17 8v13"/></svg></span>
+        <h3 data-i18n="s6_t">Cedar Siding &amp; Shingles</h3>
+        <p data-i18n="s6_p">Shingle and board siding laid true, with the flashing and detailing that keeps water out.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-num">07</span>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16h18v5H3z"/><path d="M5 16V9h14v7"/><path d="M9 9V5h6v4"/></svg></span>
+        <h3 data-i18n="s7_t">Concrete Slabs &amp; Walkways</h3>
+        <p data-i18n="s7_p">Poured, floated and finished — slabs under galleries, walkways, pads and steps that stay flat.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-num">08</span>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V6l8-3 8 3v15"/><path d="M4 21h16"/><path d="M10 21v-7h4v7"/><path d="M8 9h1.5M14.5 9H16"/></svg></span>
+        <h3 data-i18n="s8_t">Interior Renovations</h3>
+        <p data-i18n="s8_p">Rooms taken back to the studs and rebuilt — framing, drywall, flooring, paint and trim.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-num">09</span>
+        <span class="svc-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6 20V9h5V4h7v16"/><path d="M11 9h7M6 14h5"/></svg></span>
+        <h3 data-i18n="s9_t">Stairs &amp; Finish Carpentry</h3>
+        <p data-i18n="s9_p">Interior staircases, vanities, built-ins and trim — the woodwork you notice up close.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WOOD BAND ============ -->
+<section class="band" aria-labelledby="band-h">
+  <!-- Unsplash — "brown wooden board" by Mockup Photos (approved) -->
+  <img class="band-img" src="https://images.unsplash.com/photo-1525947088131-b701cd0f6dc3?ixid=M3w5NjAxNTF8MHwxfHNlYXJjaHwzfHxkYXJrJTIwd2FsbnV0JTIwd29vZCUyMGdyYWluJTIwdGV4dHVyZXxlbnwwfDB8fHwxNzg1MDkwNTM3fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1800&q=80" alt="" loading="lazy" aria-hidden="true">
+  <div class="wrap">
+    <!-- emblem.png used AS-IS -->
+    <span class="emblem-crop reveal"><img src="emblem.png" alt="" decoding="async" loading="lazy"></span>
+    <h2 id="band-h" class="reveal" data-i18n="band_h">Good work is quiet. You just stop thinking about it.</h2>
+    <p class="band-sub reveal" data-i18n="band_sub">Tell us what you have in mind and we'll come look at it, measure it, and give you a straight number.</p>
+    <a href="#contact" class="btn reveal" data-i18n="cta_quote">Request an estimate</a>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="kicker center" data-i18n="gal_kicker">Recent projects</span>
+      <h2 class="h-sect" data-i18n="gal_h">Our work</h2>
+      <p class="lead" data-i18n="gal_sub">Decks, galleries, staircases, fencing, concrete and interiors — all photographed on site.</p>
+    </div>
+    <!-- GALLERY: client's own project photos (source-photos/ → photos/) -->
+    <div class="gallery-grid reveal">
+      <figure><button type="button" class="g-open" data-cap="g1"><img src="photos/deck-dining.jpg" alt="Backyard deck with dining table, planters and cedar screening" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure><button type="button" class="g-open" data-cap="g2"><img src="photos/deck-staining.jpg" alt="Staining a newly built cedar deck and stairs" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure><button type="button" class="g-open" data-cap="g3"><img src="photos/porch-stairs-white.jpg" alt="Rebuilt front porch with painted stairs and railings" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure><button type="button" class="g-open" data-cap="g4"><img src="photos/cedar-gate.jpg" alt="Cedar privacy gate beside a driveway" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure><button type="button" class="g-open" data-cap="g5"><img src="photos/porch-posts-stairs.jpg" alt="New porch posts and front steps on a brick duplex" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure><button type="button" class="g-open" data-cap="g6"><img src="photos/staircase-build.jpg" alt="Framing an exterior wooden staircase" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure><button type="button" class="g-open" data-cap="g7"><img src="photos/cedar-shingles.jpg" alt="Cedar shingle siding on an exterior wall" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure><button type="button" class="g-open" data-cap="g8"><img src="photos/deck-framing.jpg" alt="Deck framing and joists under construction" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure><button type="button" class="g-open" data-cap="g9"><img src="photos/interior-staircase.jpg" alt="Refinished interior wooden staircase and railing" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure><button type="button" class="g-open" data-cap="g10"><img src="photos/bathroom-vanity.jpg" alt="Bathroom vanity with vessel sink on custom woodwork" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure><button type="button" class="g-open" data-cap="g11"><img src="photos/interior-room.jpg" alt="Freshly renovated interior room with new flooring" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure><button type="button" class="g-open" data-cap="g12"><img src="photos/concrete-finishing.jpg" alt="Troweling and finishing a fresh concrete pour" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure class="g-wide"><button type="button" class="g-open" data-cap="g13"><img src="photos/concrete-slab.jpg" alt="Finished concrete slab beneath a rear gallery" loading="lazy"><span class="g-cap"></span></button></figure>
+      <figure class="g-wide"><button type="button" class="g-open" data-cap="g14"><img src="photos/cedar-fence-winter.jpg" alt="Horizontal cedar fence built along a lane in winter" loading="lazy"><span class="g-cap"></span></button></figure>
+    </div>
+    <p class="gallery-note" data-i18n="gal_note">Select a photo to enlarge — use the arrows or your keyboard to browse.</p>
+  </div>
+</section>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project photo viewer" hidden>
+  <span class="lb-count" id="lbCount"></span>
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <div class="lb-stage">
+    <img class="lb-img" id="lbImg" src="" alt="">
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+</div>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="kicker center" data-i18n="rev_kicker">Reviews</span>
+      <h2 class="h-sect" data-i18n="rev_h">What our clients say</h2>
+      <p class="lead" data-i18n="rev_sub">Real 5-star Google reviews, published exactly as they were written.</p>
+    </div>
+    <!-- REVIEWS: client-provided, verbatim from reviews.odt. Each stays in the
+         language its author wrote it in and is NOT translated by the toggle.
+         One card wide; the track scroll-snaps sideways (arrows, dots, keyboard,
+         swipe) so the section stays short. -->
+    <div class="rev-carousel reveal">
+    <div class="rev-track" id="revTrack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Client reviews">
+
+      <article class="review">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+        </div>
+        <p class="review-text clamped" lang="en">We recently hired Benchmark to sand and stain our back deck, and the results exceeded our expectations. From start to finish, they were professional, punctual, and attentive to detail. They provided feedback on materials and took the time to ensure everything was done properly, communicated clearly throughout the project, and completed the job on schedule. Our deck looks great. I would highly recommend them and we are extremely pleased with the outcome and would not hesitate to hire them again.</p>
+        <button class="readmore" type="button">
+          <span data-i18n="readmore">Read more</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="review-foot">
+          <span class="av" aria-hidden="true">A</span>
+          <span class="who"><b>Atelier Breath</b><span data-i18n="rev_source">Google review</span></span>
+          <span class="g" aria-label="Google">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.6z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.8H1.8v3C3.7 21.4 7.5 24 12 24z"/><path fill="#FBBC05" d="M5.6 14.6a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.5 0 3.7 2.6 1.8 6.4l3.8 3C6.5 6.7 9 4.8 12 4.8z"/></svg>
+          </span>
+        </div>
+      </article>
+
+      <article class="review">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+        </div>
+        <p class="review-text clamped" lang="fr">Émile et Henri sont incroyables. Ils ont fait toute notre galerie arrière et une dalle de béton en un rien de temps et de façon très professionnel. Nous sommes très satisfait des travaux .</p>
+        <button class="readmore" type="button">
+          <span data-i18n="readmore">Read more</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="review-foot">
+          <span class="av" aria-hidden="true">K</span>
+          <span class="who"><b>Katia Tremblay</b><span data-i18n="rev_source">Google review</span></span>
+          <span class="g" aria-label="Google">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.6z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.8H1.8v3C3.7 21.4 7.5 24 12 24z"/><path fill="#FBBC05" d="M5.6 14.6a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.5 0 3.7 2.6 1.8 6.4l3.8 3C6.5 6.7 9 4.8 12 4.8z"/></svg>
+          </span>
+        </div>
+      </article>
+
+      <article class="review">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+        </div>
+        <p class="review-text clamped" lang="en">We hired Émile to sand and repaint the wooden railings and floor of the front porch and second-floor balcony, and he did an absolutely first-rate job. He also has great design ideas, is very quiet and considerate, and makes sure to meticulously clean up once the work is done. Very much recommended!</p>
+        <button class="readmore" type="button">
+          <span data-i18n="readmore">Read more</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="review-foot">
+          <span class="av" aria-hidden="true">J</span>
+          <span class="who"><b>judith szapor</b><span data-i18n="rev_source">Google review</span></span>
+          <span class="g" aria-label="Google">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.6z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.8H1.8v3C3.7 21.4 7.5 24 12 24z"/><path fill="#FBBC05" d="M5.6 14.6a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.5 0 3.7 2.6 1.8 6.4l3.8 3C6.5 6.7 9 4.8 12 4.8z"/></svg>
+          </span>
+        </div>
+      </article>
+
+      <article class="review">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+        </div>
+        <p class="review-text clamped" lang="en">Rebuilt my deck last summer. Very professional. Both Emile and Henry were wonderful to work with. They listened to what I was saying, offered constructive suggestions and stuck to their commitments. I was am very pleased with the final results and will definitely hire them again!</p>
+        <button class="readmore" type="button">
+          <span data-i18n="readmore">Read more</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="review-foot">
+          <span class="av" aria-hidden="true">C</span>
+          <span class="who"><b>Caroline Barbir</b><span data-i18n="rev_source">Google review</span></span>
+          <span class="g" aria-label="Google">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.6z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.8H1.8v3C3.7 21.4 7.5 24 12 24z"/><path fill="#FBBC05" d="M5.6 14.6a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.5 0 3.7 2.6 1.8 6.4l3.8 3C6.5 6.7 9 4.8 12 4.8z"/></svg>
+          </span>
+        </div>
+      </article>
+
+      <article class="review">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+        </div>
+        <p class="review-text clamped" lang="fr">Excellents jeunes entrepreneurs. Professionnels, méticuleux et soucieux d'offrir un service de qualité à leur client. Nous recommandons sans hésitation.</p>
+        <button class="readmore" type="button">
+          <span data-i18n="readmore">Read more</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="review-foot">
+          <span class="av" aria-hidden="true">M</span>
+          <span class="who"><b>Marie-Isabelle Dionne</b><span data-i18n="rev_source">Google review</span></span>
+          <span class="g" aria-label="Google">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.6z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.8H1.8v3C3.7 21.4 7.5 24 12 24z"/><path fill="#FBBC05" d="M5.6 14.6a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.5 0 3.7 2.6 1.8 6.4l3.8 3C6.5 6.7 9 4.8 12 4.8z"/></svg>
+          </span>
+        </div>
+      </article>
+
+      <article class="review">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+        </div>
+        <p class="review-text clamped" lang="fr">Service rapide, efficace, et informé et professionnel! Recommande fortement!</p>
+        <button class="readmore" type="button">
+          <span data-i18n="readmore">Read more</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="review-foot">
+          <span class="av" aria-hidden="true">C</span>
+          <span class="who"><b>Caroline Goyer</b><span data-i18n="rev_source">Google review</span></span>
+          <span class="g" aria-label="Google">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.6z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.8H1.8v3C3.7 21.4 7.5 24 12 24z"/><path fill="#FBBC05" d="M5.6 14.6a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.5 0 3.7 2.6 1.8 6.4l3.8 3C6.5 6.7 9 4.8 12 4.8z"/></svg>
+          </span>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="rev-controls">
+      <button class="rev-nav" id="revPrev" type="button" aria-label="Previous review" aria-controls="revTrack">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="rev-dots" id="revDots" role="tablist" aria-label="Choose a review"></div>
+      <button class="rev-nav" id="revNext" type="button" aria-label="Next review" aria-controls="revTrack">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <!-- Unsplash — Montréal row houses by Ally Griffin (approved) -->
+  <img class="contact-bg" src="https://images.unsplash.com/photo-1701455104001-20a5d09edabf?ixid=M3w5NjAxNTF8MHwxfHNlYXJjaHw2fHxNb250cmVhbCUyMHJlc2lkZW50aWFsJTIwcm93JTIwaG91c2VzfGVufDB8MHx8fDE3ODUwOTA1Mzh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1800&q=80" alt="" loading="lazy" aria-hidden="true">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="kicker on-dark" data-i18n="con_kicker">Get in touch</span>
+        <h2 class="h-sect on-dark" style="margin-top:18px" data-i18n="con_h">Request an estimate</h2>
+        <p class="lead" style="margin-top:16px" data-i18n="con_sub">Call us or send a note describing the project. We'll come see it, measure it, and come back to you with a clear price.</p>
+        <div class="contact-rows">
+          <div class="crow">
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+            <div class="ct"><div class="lbl" data-i18n="con_phone_l">Phone</div><a class="val nowrap" href="tel:+15146274777">514 627-4777</a></div>
+          </div>
+          <div class="crow">
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div class="ct"><div class="lbl" data-i18n="con_addr_l">Address</div><div class="val">3810 Ave. Oxford<br><span class="nowrap">Montreal, Quebec H4A 2Y2</span></div><a class="dir" href="https://www.google.com/maps/search/?api=1&amp;query=3810%20Ave.%20Oxford%2C%20Montreal%2C%20Quebec%20H4A%202Y2" target="_blank" rel="noopener" data-i18n="con_dir">Get directions →</a></div>
+          </div>
+          <div class="crow">
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div class="ct"><div class="lbl" data-i18n="con_hours_l">Hours</div>
+              <div class="hours-list">
+                <div class="hrow"><span data-i18n="hours_d1">Monday – Friday</span><span data-i18n="hours_t1">7 a.m. – 9 p.m.</span></div>
+                <div class="hrow"><span data-i18n="hours_d2">Saturday – Sunday</span><span data-i18n="hours_t2">9 a.m. – 7 p.m.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form-card reveal" id="contactForm" novalidate>
+        <h3 data-i18n="form_h">Tell us about the project</h3>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-name" data-i18n="f_name">Name</label>
+            <input id="f-name" name="name" type="text" data-i18n-ph="f_name_ph" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="f-phone" data-i18n="f_phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" data-i18n-ph="f_phone_ph" placeholder="(514) 000-0000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-email" data-i18n="f_email">Email</label>
+          <input id="f-email" name="email" type="email" data-i18n-ph="f_email_ph" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="f-msg" data-i18n="f_msg">What do you have in mind?</label>
+          <textarea id="f-msg" name="message" data-i18n-ph="f_msg_ph" placeholder="Deck, porch, fence, staircase, renovation…"></textarea>
+        </div>
+        <button type="submit" class="btn" data-i18n="f_send">Send message</button>
+        <p class="form-note" data-i18n="f_note">Design preview — the form isn't connected yet.</p>
+        <div class="form-success" id="formSuccess" role="status" aria-live="polite" data-i18n="f_success">Thanks! This is a design preview, so messages aren't sent yet — please call 514 627-4777 to reach Benchmark.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" aria-label="Benchmark Construction Corporation — home" style="display:inline-block">
+          <!-- Logo.png used AS-IS -->
+          <span class="logo-crop"><img src="Logo.png" alt="Benchmark Construction Corporation" loading="lazy" decoding="async"></span>
+        </a>
+        <p data-i18n="foot_blurb">Decks, galleries, staircases, fencing, concrete and renovations in Notre-Dame-de-Grâce and across Montréal.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="foot_explore">Explore</h4>
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#gallery" data-i18n="nav_gallery">Projects</a>
+        <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="foot_visit">Visit / Call</h4>
+        <a href="tel:+15146274777">514 627-4777</a>
+        <p>3810 Ave. Oxford<br>Montreal, Quebec H4A 2Y2</p>
+        <p><span data-i18n="hours_d1">Monday – Friday</span> <span data-i18n="hours_t1">7 a.m. – 9 p.m.</span><br><span data-i18n="hours_d2">Saturday – Sunday</span> <span data-i18n="hours_t2">9 a.m. – 7 p.m.</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="preview-note">Design preview by <b>Parallex Web Studio</b></span>
+      <span data-i18n="foot_copy">© 2026 Benchmark Construction Corporation · Design preview, not the official site.</span>
+    </div>
+    <p class="footer-credits" data-i18n="foot_credits">Supporting photography: Yasemin K., Mockup Photos and Ally Griffin on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. Project photography supplied by the business.</p>
+  </div>
+</footer>
+
+<!-- ============ DISCLAIMER MODAL ============ -->
+<div class="modal-backdrop" id="disclaimer" role="dialog" aria-modal="true" aria-labelledby="disc-title" aria-describedby="disc-body">
+  <div class="modal" role="document">
+    <div class="modal-top">
+      <!-- emblem.png used AS-IS -->
+      <span class="emblem-crop"><img src="emblem.png" alt="" decoding="async"></span>
+      <div class="modal-top-right">
+        <div class="modal-langs" role="group" aria-label="Language">
+          <button type="button" data-setlang="en" aria-pressed="true">EN</button>
+          <button type="button" data-setlang="fr" aria-pressed="false">FR</button>
+        </div>
+        <button class="modal-close" id="discClose" aria-label="Close">&times;</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="m-eyebrow" data-i18n="disc_eyebrow">Design preview</div>
+      <h2 id="disc-title" data-i18n="disc_title">You're viewing a sample</h2>
+      <p id="disc-body" data-i18n="disc_body">This is a design preview of a website for <b>Benchmark Construction Corporation</b>, created by <b>Parallex Web Studio</b>. It's not the business's official or live website, and it isn't affiliated with or endorsed by Benchmark Construction Corporation.</p>
+      <p class="m-cta-note" data-i18n="disc_note">Make your site a reality. Write to us at <a href="mailto:contact@parallexweb.com">contact@parallexweb.com</a>, or visit us at <a href="https://parallexweb.com" target="_blank" rel="noopener">parallexweb.com</a>.</p>
+      <button class="btn" id="discEnter" data-i18n="disc_cta">View the preview</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- i18n dictionary ----------
+     Client reviews are deliberately NOT in here: each stays verbatim in the
+     language its author wrote it in. */
+  var I18N = {
+    en:{
+      nav_about:"About", nav_services:"Services", nav_gallery:"Projects", nav_reviews:"Reviews", nav_contact:"Contact",
+      cta_quote:"Request an estimate", cta_work:"See our work",
+      stamp:"Sample site",
+      hero_h1:"Benchmark Construction Corporation — decks, galleries, staircases and renovations in Montréal",
+      hero_tagline:"Decks · Galleries · Renovations · Montréal",
+      hero_sub:"Decks, porches, staircases and renovations built to last — by a Montréal team that shows up when it says it will, and finishes what it starts.",
+      trust1_t:"5-star rated", trust1_s:"On Google reviews",
+      trust2_t:"On schedule", trust2_s:"Finished when promised",
+      trust3_t:"Interior &amp; exterior", trust3_s:"One team, whole job",
+      about_kicker:"About us", about_h:"The new standard",
+      about_p1:"<strong>Benchmark Construction Corporation</strong> builds and renovates the parts of a Montréal home that take the most weather and the most use — decks and back galleries, front porches, exterior staircases and railings, fences, cedar siding and concrete.",
+      about_p2:"We work the way our clients say they want to be treated: a clear estimate before anything starts, honest advice on materials, one team on site from first cut to final coat, and a jobsite swept clean at the end of every day.",
+      about_p3:"Inside the house we take on the same kind of work — renovations, bathrooms, stairs and finish carpentry. Whatever the job, the standard doesn't change.",
+      plate_n:"Built to last", plate_l:"Materials chosen with you",
+      ac1_t:"A clear estimate", ac1_p:"You know the scope, the materials and the price before we start — no surprises halfway through.",
+      ac2_t:"On schedule", ac2_p:"We commit to a timeline and stick to it, and we keep you posted while the work is under way.",
+      ac3_t:"Finished properly", ac3_p:"Meticulous detail work and a site cleaned up at the end — the finish is the part you live with.",
+      svc_kicker:"What we build", svc_h:"Our services",
+      svc_sub:"Exterior structures, concrete and interior renovation — planned, built and finished by the same team.",
+      s1_t:"Decks &amp; Terraces", s1_p:"New builds and full rebuilds in cedar, pressure-treated or composite — framed square and finished clean.",
+      s2_t:"Porches &amp; Galleries", s2_p:"Front porches and back galleries rebuilt from the structure up, matched to the character of the house.",
+      s3_t:"Staircases &amp; Railings", s3_p:"Exterior stairs and railings built to code, level and solid underfoot for every Montréal winter.",
+      s4_t:"Sanding, Staining &amp; Painting", s4_p:"Tired decks, railings and porch floors sanded back and refinished — the cheapest way to buy years.",
+      s5_t:"Fences &amp; Privacy Screens", s5_p:"Horizontal cedar fencing, gates and privacy panels that close in a yard without closing out the light.",
+      s6_t:"Cedar Siding &amp; Shingles", s6_p:"Shingle and board siding laid true, with the flashing and detailing that keeps water out.",
+      s7_t:"Concrete Slabs &amp; Walkways", s7_p:"Poured, floated and finished — slabs under galleries, walkways, pads and steps that stay flat.",
+      s8_t:"Interior Renovations", s8_p:"Rooms taken back to the studs and rebuilt — framing, drywall, flooring, paint and trim.",
+      s9_t:"Stairs &amp; Finish Carpentry", s9_p:"Interior staircases, vanities, built-ins and trim — the woodwork you notice up close.",
+      band_h:"Good work is quiet. You just stop thinking about it.",
+      band_sub:"Tell us what you have in mind and we'll come look at it, measure it, and give you a straight number.",
+      gal_kicker:"Recent projects", gal_h:"Our work",
+      gal_sub:"Decks, galleries, staircases, fencing, concrete and interiors — all photographed on site.",
+      gal_note:"Select a photo to enlarge — use the arrows or your keyboard to browse.",
+      g1:"Backyard deck and dining terrace", g2:"Sanding and staining a new cedar deck",
+      g3:"Rebuilt front porch, stairs and railings", g4:"Cedar privacy gate and fence panel",
+      g5:"New porch posts and front steps", g6:"Framing an exterior staircase",
+      g7:"Cedar shingle siding", g8:"Deck framing and structure",
+      g9:"Refinished interior staircase", g10:"Bathroom vanity and custom woodwork",
+      g11:"Interior renovation, ready for handover", g12:"Pouring and finishing concrete",
+      g13:"Finished concrete slab under a rear gallery", g14:"Horizontal cedar fence, winter build",
+      rev_kicker:"Reviews", rev_h:"What our clients say",
+      rev_sub:"Real 5-star Google reviews, published exactly as they were written.",
+      rev_source:"Google review", readmore:"Read more", readless:"Show less",
+      rev_slide:"Review", rev_prev:"Previous review", rev_next:"Next review",
+      con_kicker:"Get in touch", con_h:"Request an estimate",
+      con_sub:"Call us or send a note describing the project. We'll come see it, measure it, and come back to you with a clear price.",
+      con_phone_l:"Phone", con_addr_l:"Address", con_dir:"Get directions →",
+      con_hours_l:"Hours", hours_d1:"Monday – Friday", hours_d2:"Saturday – Sunday",
+      hours_t1:"7 a.m. – 9 p.m.", hours_t2:"9 a.m. – 7 p.m.",
+      form_h:"Tell us about the project",
+      f_name:"Name", f_name_ph:"Your name", f_phone:"Phone", f_phone_ph:"(514) 000-0000",
+      f_email:"Email", f_email_ph:"you@example.com", f_msg:"What do you have in mind?", f_msg_ph:"Deck, porch, fence, staircase, renovation…",
+      f_send:"Send message", f_note:"Design preview — the form isn't connected yet.",
+      f_success:"Thanks! This is a design preview, so messages aren't sent yet — please call 514 627-4777 to reach Benchmark.",
+      foot_blurb:"Decks, galleries, staircases, fencing, concrete and renovations in Notre-Dame-de-Grâce and across Montréal.",
+      foot_explore:"Explore", foot_visit:"Visit / Call",
+      foot_copy:"© 2026 Benchmark Construction Corporation · Design preview, not the official site.",
+      foot_credits:"Supporting photography: Yasemin K., Mockup Photos and Ally Griffin on <a href=\"https://unsplash.com\" target=\"_blank\" rel=\"noopener\">Unsplash</a>. Project photography supplied by the business.",
+      disc_eyebrow:"Design preview", disc_title:"You're viewing a sample",
+      disc_body:"This is a design preview of a website for <b>Benchmark Construction Corporation</b>, created by <b>Parallex Web Studio</b>. It's not the business's official or live website, and it isn't affiliated with or endorsed by Benchmark Construction Corporation.",
+      disc_note:"Make your site a reality. Write to us at <a href=\"mailto:contact@parallexweb.com\">contact@parallexweb.com</a>, or visit us at <a href=\"https://parallexweb.com\" target=\"_blank\" rel=\"noopener\">parallexweb.com</a>.",
+      disc_cta:"View the preview",
+      lb_of:"of"
+    },
+    fr:{
+      nav_about:"À propos", nav_services:"Services", nav_gallery:"Réalisations", nav_reviews:"Avis", nav_contact:"Contact",
+      cta_quote:"Demander une soumission", cta_work:"Voir nos réalisations",
+      stamp:"Aperçu",
+      hero_h1:"Benchmark Construction Corporation — terrasses, galeries, escaliers et rénovations à Montréal",
+      hero_tagline:"Terrasses · Galeries · Rénovations · Montréal",
+      hero_sub:"Terrasses, galeries, escaliers et rénovations bâtis pour durer — par une équipe montréalaise qui se présente comme promis et termine ce qu'elle commence.",
+      trust1_t:"5 étoiles", trust1_s:"Sur les avis Google",
+      trust2_t:"Dans les délais", trust2_s:"Terminé au moment promis",
+      trust3_t:"Intérieur &amp; extérieur", trust3_s:"Une équipe, tout le projet",
+      about_kicker:"À propos", about_h:"La nouvelle référence",
+      about_p1:"<strong>Benchmark Construction Corporation</strong> construit et rénove les parties d'une maison montréalaise qui subissent le plus les intempéries et l'usage — terrasses et galeries arrière, balcons avant, escaliers et rampes extérieurs, clôtures, revêtement de cèdre et béton.",
+      about_p2:"Nous travaillons comme nos clients disent vouloir être traités : une soumission claire avant de commencer, des conseils honnêtes sur les matériaux, une seule équipe sur le chantier du premier trait à la dernière couche, et un chantier balayé à la fin de chaque journée.",
+      about_p3:"À l'intérieur, nous faisons le même genre de travail — rénovations, salles de bain, escaliers et menuiserie de finition. Quel que soit le projet, la norme reste la même.",
+      plate_n:"Bâti pour durer", plate_l:"Des matériaux choisis avec vous",
+      ac1_t:"Une soumission claire", ac1_p:"Vous connaissez l'ampleur des travaux, les matériaux et le prix avant qu'on commence — aucune surprise en cours de route.",
+      ac2_t:"Dans les délais", ac2_p:"Nous nous engageons sur un échéancier et le respectons, en vous tenant informé pendant les travaux.",
+      ac3_t:"Une finition soignée", ac3_p:"Un travail de détail méticuleux et un chantier nettoyé à la fin — la finition, c'est ce avec quoi vous vivez.",
+      svc_kicker:"Ce que nous bâtissons", svc_h:"Nos services",
+      svc_sub:"Structures extérieures, béton et rénovation intérieure — planifiés, bâtis et finis par la même équipe.",
+      s1_t:"Terrasses &amp; patios", s1_p:"Constructions neuves et réfections complètes en cèdre, bois traité ou composite — charpente d'équerre, finition impeccable.",
+      s2_t:"Balcons &amp; galeries", s2_p:"Balcons avant et galeries arrière refaits à partir de la structure, dans le respect du caractère de la maison.",
+      s3_t:"Escaliers &amp; rampes", s3_p:"Escaliers et rampes extérieurs conformes au code, de niveau et solides sous le pied, hiver après hiver.",
+      s4_t:"Ponçage, teinture &amp; peinture", s4_p:"Terrasses, rampes et planchers de galerie poncés et refinis — la façon la plus économique de gagner des années.",
+      s5_t:"Clôtures &amp; écrans d'intimité", s5_p:"Clôtures de cèdre horizontales, portails et panneaux d'intimité qui ferment la cour sans couper la lumière.",
+      s6_t:"Revêtement &amp; bardeaux de cèdre", s6_p:"Bardeaux et planches posés au cordeau, avec les solins et les détails qui gardent l'eau dehors.",
+      s7_t:"Dalles &amp; trottoirs de béton", s7_p:"Coulé, taloché et fini — dalles sous les galeries, trottoirs, plateformes et marches qui restent de niveau.",
+      s8_t:"Rénovations intérieures", s8_p:"Des pièces ramenées aux montants puis rebâties — charpente, gypse, planchers, peinture et moulures.",
+      s9_t:"Escaliers &amp; menuiserie de finition", s9_p:"Escaliers intérieurs, meubles-lavabos, éléments intégrés et moulures — la menuiserie qu'on remarque de près.",
+      band_h:"Le bon travail est discret. On finit simplement par ne plus y penser.",
+      band_sub:"Dites-nous ce que vous avez en tête : nous venons le voir, le mesurer, et vous donner un prix clair.",
+      gal_kicker:"Réalisations récentes", gal_h:"Nos réalisations",
+      gal_sub:"Terrasses, galeries, escaliers, clôtures, béton et intérieurs — tous photographiés sur le chantier.",
+      gal_note:"Cliquez une photo pour l'agrandir — naviguez avec les flèches ou le clavier.",
+      g1:"Terrasse arrière et coin repas", g2:"Ponçage et teinture d'une terrasse en cèdre",
+      g3:"Balcon avant refait, escalier et rampes", g4:"Portail et clôture d'intimité en cèdre",
+      g5:"Nouvelles colonnes de balcon et marches avant", g6:"Charpente d'un escalier extérieur",
+      g7:"Revêtement en bardeaux de cèdre", g8:"Charpente et structure de terrasse",
+      g9:"Escalier intérieur restauré", g10:"Meuble-lavabo et menuiserie sur mesure",
+      g11:"Rénovation intérieure, prête à être livrée", g12:"Coulée et finition du béton",
+      g13:"Dalle de béton terminée sous une galerie arrière", g14:"Clôture de cèdre horizontale, chantier d'hiver",
+      rev_kicker:"Avis", rev_h:"Ce que disent nos clients",
+      rev_sub:"De vrais avis Google 5 étoiles, publiés exactement tels qu'ils ont été écrits.",
+      rev_source:"Avis Google", readmore:"Lire la suite", readless:"Voir moins",
+      rev_slide:"Avis", rev_prev:"Avis précédent", rev_next:"Avis suivant",
+      con_kicker:"Nous joindre", con_h:"Demander une soumission",
+      con_sub:"Appelez-nous ou écrivez-nous en décrivant le projet. Nous venons le voir, le mesurer, et nous revenons avec un prix clair.",
+      con_phone_l:"Téléphone", con_addr_l:"Adresse", con_dir:"Obtenir l'itinéraire →",
+      con_hours_l:"Heures", hours_d1:"Lundi – vendredi", hours_d2:"Samedi – dimanche",
+      hours_t1:"7 h – 21 h", hours_t2:"9 h – 19 h",
+      form_h:"Parlez-nous de votre projet",
+      f_name:"Nom", f_name_ph:"Votre nom", f_phone:"Téléphone", f_phone_ph:"(514) 000-0000",
+      f_email:"Courriel", f_email_ph:"vous@exemple.com", f_msg:"Qu'avez-vous en tête ?", f_msg_ph:"Terrasse, balcon, clôture, escalier, rénovation…",
+      f_send:"Envoyer le message", f_note:"Aperçu de conception — le formulaire n'est pas encore connecté.",
+      f_success:"Merci ! Ceci est un aperçu de conception, les messages ne sont pas encore envoyés — appelez le 514 627-4777 pour joindre Benchmark.",
+      foot_blurb:"Terrasses, galeries, escaliers, clôtures, béton et rénovations à Notre-Dame-de-Grâce et partout à Montréal.",
+      foot_explore:"Explorer", foot_visit:"Visiter / Appeler",
+      foot_copy:"© 2026 Benchmark Construction Corporation · Aperçu de conception, pas le site officiel.",
+      foot_credits:"Photographies d'appoint : Yasemin K., Mockup Photos et Ally Griffin sur <a href=\"https://unsplash.com\" target=\"_blank\" rel=\"noopener\">Unsplash</a>. Photos de chantier fournies par l'entreprise.",
+      disc_eyebrow:"Aperçu de conception", disc_title:"Vous consultez un aperçu",
+      disc_body:"Ceci est un aperçu de conception d'un site web pour <b>Benchmark Construction Corporation</b>, réalisé par <b>Parallex Web Studio</b>. Ce n'est pas le site officiel ni le site en ligne de l'entreprise, et il n'est ni affilié à Benchmark Construction Corporation ni approuvé par celle-ci.",
+      disc_note:"Concrétisez votre site. Écrivez-nous à <a href=\"mailto:contact@parallexweb.com\">contact@parallexweb.com</a>, ou visitez-nous au <a href=\"https://parallexweb.com\" target=\"_blank\" rel=\"noopener\">parallexweb.com</a>.",
+      disc_cta:"Voir l'aperçu",
+      lb_of:"sur"
+    }
+  };
+
+  var lang = "en";
+  function t(k){ return I18N[lang][k]; }
+
+  function applyLang(l){
+    lang = (l === "fr") ? "fr" : "en";
+    var dict = I18N[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if(dict[k] != null) el.innerHTML = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-ph");
+      if(dict[k] != null) el.setAttribute("placeholder", dict[k]);
+    });
+    var lt = document.getElementById("langToggle");
+    lt.textContent = (lang === "en") ? "FR" : "EN";
+    lt.setAttribute("aria-label", (lang === "en") ? "Switch language to French" : "Passer la langue à l'anglais");
+    document.querySelectorAll(".modal-langs button").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-setlang") === lang));
+    });
+    // gallery captions (hover label + lightbox)
+    document.querySelectorAll(".g-open").forEach(function(b){
+      var cap = dict[b.getAttribute("data-cap")] || "";
+      b.querySelector(".g-cap").textContent = cap;
+      b.setAttribute("aria-label", cap);
+    });
+    if(!lb.hidden) renderLb();
+    revLabels();
+    refreshReadmores();
+  }
+
+  /* ---------- read more ---------- */
+  function refreshReadmores(){
+    document.querySelectorAll(".review").forEach(function(card){
+      var txt = card.querySelector(".review-text");
+      var btn = card.querySelector(".readmore");
+      var label = btn.querySelector("span");
+      var isOpen = card.classList.contains("open");
+      label.textContent = isOpen ? t("readless") : t("readmore");
+      var needs = txt.scrollHeight - txt.clientHeight > 2 || isOpen;
+      btn.style.display = needs ? "inline-flex" : "none";
+    });
+  }
+  document.querySelectorAll(".review .readmore").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest(".review");
+      var txt = card.querySelector(".review-text");
+      var open = card.classList.toggle("open");
+      txt.classList.toggle("clamped", !open);
+      btn.querySelector("span").textContent = open ? t("readless") : t("readmore");
+    });
+  });
+
+  /* ---------- reviews carousel ----------
+     One card wide, native scroll-snap so touch/trackpad swiping works for free;
+     the arrows, dots and arrow keys drive the same scroll position. */
+  var revTrack = document.getElementById("revTrack");
+  var revDots = document.getElementById("revDots");
+  var revSlides = Array.prototype.slice.call(revTrack.querySelectorAll(".review"));
+  var revIndex = 0, revRaf = 0;
+
+  function revOffset(i){ return revSlides[i].offsetLeft - revSlides[0].offsetLeft; }
+  function revNearest(){
+    var best = 0, min = Infinity;
+    for(var i = 0; i < revSlides.length; i++){
+      var d = Math.abs(revOffset(i) - revTrack.scrollLeft);
+      if(d < min){ min = d; best = i; }
+    }
+    return best;
+  }
+  function revSync(){
+    revDots.querySelectorAll("button").forEach(function(b, i){
+      b.setAttribute("aria-current", String(i === revIndex));
+    });
+  }
+  function goRev(i, instant){
+    revIndex = Math.max(0, Math.min(revSlides.length - 1, i));
+    var smooth = !instant && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    revTrack.scrollTo({ left: revOffset(revIndex), behavior: smooth ? "smooth" : "auto" });
+    revSync();
+  }
+  function stepRev(d){
+    var n = revSlides.length, next = revIndex + d;
+    var wrapped = (next < 0 || next >= n);   // jump instantly when wrapping round
+    goRev((next + n) % n, wrapped);
+  }
+  revSlides.forEach(function(_, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-current", String(i === 0));
+    b.addEventListener("click", function(){ goRev(i); });
+    revDots.appendChild(b);
+  });
+  document.getElementById("revPrev").addEventListener("click", function(){ stepRev(-1); });
+  document.getElementById("revNext").addEventListener("click", function(){ stepRev(1); });
+  revTrack.addEventListener("scroll", function(){
+    if(revRaf) return;
+    revRaf = requestAnimationFrame(function(){
+      revRaf = 0;
+      var i = revNearest();
+      if(i !== revIndex){ revIndex = i; revSync(); }
+    });
+  }, {passive:true});
+  revTrack.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight"){ e.preventDefault(); stepRev(1); }
+    else if(e.key === "ArrowLeft"){ e.preventDefault(); stepRev(-1); }
+  });
+  window.addEventListener("resize", function(){ goRev(revIndex, true); });
+
+  function revLabels(){
+    var n = revSlides.length;
+    revSlides.forEach(function(s, i){
+      s.setAttribute("aria-roledescription", t("rev_slide"));
+      s.setAttribute("aria-label", (i + 1) + " " + t("lb_of") + " " + n);
+    });
+    revTrack.setAttribute("aria-label", t("rev_kicker"));
+    revDots.querySelectorAll("button").forEach(function(b, i){
+      b.setAttribute("aria-label", t("rev_slide") + " " + (i + 1));
+    });
+    document.getElementById("revPrev").setAttribute("aria-label", t("rev_prev"));
+    document.getElementById("revNext").setAttribute("aria-label", t("rev_next"));
+  }
+
+  /* ---------- language toggles ---------- */
+  document.getElementById("langToggle").addEventListener("click", function(){
+    applyLang(lang === "en" ? "fr" : "en");
+  });
+  document.querySelectorAll(".modal-langs button").forEach(function(b){
+    b.addEventListener("click", function(){ applyLang(b.getAttribute("data-setlang")); });
+  });
+
+  /* ---------- disclaimer modal ---------- */
+  var modal = document.getElementById("disclaimer");
+  var lastFocus = null;
+  function focusables(root){ return root.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'); }
+  function openModal(){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("no-scroll");
+    var f = focusables(modal); if(f.length) f[f.length-1].focus();
+  }
+  function closeModal(){
+    modal.classList.add("closing");
+    document.body.classList.remove("no-scroll");
+    setTimeout(function(){ modal.hidden = true; modal.classList.remove("closing"); }, 240);
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById("discEnter").addEventListener("click", closeModal);
+  document.getElementById("discClose").addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){ if(e.target === modal) closeModal(); });
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var lbCount = document.getElementById("lbCount");
+  var triggers = Array.prototype.slice.call(document.querySelectorAll(".g-open"));
+  var lbIndex = 0, lbLastFocus = null;
+
+  function renderLb(){
+    var btn = triggers[lbIndex];
+    var img = btn.querySelector("img");
+    var cap = t(btn.getAttribute("data-cap")) || "";
+    lbImg.src = img.getAttribute("src");
+    lbImg.alt = cap;
+    lbCap.textContent = cap;
+    lbCount.textContent = (lbIndex + 1) + " " + t("lb_of") + " " + triggers.length;
+  }
+  function openLb(i){
+    lbLastFocus = document.activeElement;
+    lbIndex = i;
+    renderLb();
+    lb.hidden = false;
+    document.body.classList.add("no-scroll");
+    document.getElementById("lbNext").focus();
+  }
+  function closeLb(){
+    lb.classList.add("closing");
+    setTimeout(function(){
+      lb.hidden = true; lb.classList.remove("closing");
+      if(modal.hidden) document.body.classList.remove("no-scroll");
+    }, 220);
+    if(lbLastFocus && lbLastFocus.focus) lbLastFocus.focus();
+  }
+  function stepLb(d){
+    lbIndex = (lbIndex + d + triggers.length) % triggers.length;
+    renderLb();
+  }
+  triggers.forEach(function(btn, i){ btn.addEventListener("click", function(){ openLb(i); }); });
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  document.getElementById("lbPrev").addEventListener("click", function(){ stepLb(-1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ stepLb(1); });
+  lb.addEventListener("click", function(e){ if(e.target === lb || e.target.classList.contains("lb-stage")) closeLb(); });
+
+  // swipe on touch devices
+  var tx = 0, ty = 0;
+  lb.addEventListener("touchstart", function(e){ tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, {passive:true});
+  lb.addEventListener("touchend", function(e){
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  /* ---------- keyboard: modal trap, lightbox nav ---------- */
+  document.addEventListener("keydown", function(e){
+    if(!modal.hidden){
+      if(e.key === "Escape"){ closeModal(); return; }
+      if(e.key === "Tab"){
+        var f = Array.prototype.slice.call(focusables(modal)); if(!f.length) return;
+        var first = f[0], last = f[f.length-1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
+    if(!lb.hidden){
+      if(e.key === "Escape"){ closeLb(); }
+      else if(e.key === "ArrowRight"){ stepLb(1); }
+      else if(e.key === "ArrowLeft"){ stepLb(-1); }
+      else if(e.key === "Tab"){
+        var lf = Array.prototype.slice.call(focusables(lb)); if(!lf.length) return;
+        var lfirst = lf[0], llast = lf[lf.length-1];
+        if(e.shiftKey && document.activeElement === lfirst){ e.preventDefault(); llast.focus(); }
+        else if(!e.shiftKey && document.activeElement === llast){ e.preventDefault(); lfirst.focus(); }
+      }
+      return;
+    }
+    if(e.key === "Escape" && mm.classList.contains("open")) closeMenu();
+  });
+
+  /* ---------- mobile menu ---------- */
+  var mm = document.getElementById("mobileMenu");
+  var burger = document.getElementById("hamburger");
+  function openMenu(){ mm.classList.add("open"); mm.setAttribute("aria-hidden","false"); burger.setAttribute("aria-expanded","true"); document.body.classList.add("no-scroll"); }
+  function closeMenu(){ mm.classList.remove("open"); mm.setAttribute("aria-hidden","true"); burger.setAttribute("aria-expanded","false"); if(modal.hidden && lb.hidden) document.body.classList.remove("no-scroll"); }
+  burger.addEventListener("click", openMenu);
+  document.getElementById("mmClose").addEventListener("click", closeMenu);
+  mm.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMenu); });
+
+  /* ---------- contact form (sample) ---------- */
+  document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("formSuccess").classList.add("show");
+    this.querySelector('button[type="submit"]').style.display = "none";
+  });
+
+  /* ---------- nav state: solid + brand logo only once past the hero,
+                so the mark is never on screen twice ---------- */
+  var nav = document.getElementById("nav");
+  var hero = document.getElementById("home");
+  function setPastHero(v){ nav.classList.toggle("past-hero", v); }
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ setPastHero(!en.isIntersecting); });
+    }, { rootMargin: "-45% 0px 0px 0px", threshold: 0 }).observe(hero);
+  } else {
+    window.addEventListener("scroll", function(){ setPastHero(window.scrollY > hero.offsetHeight * 0.55); }, {passive:true});
+  }
+
+  /* ---------- scroll reveal ---------- */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if("IntersectionObserver" in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold:.12, rootMargin:"0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- init ---------- */
+  applyLang("en");
+  window.addEventListener("load", refreshReadmores);
+  window.addEventListener("resize", refreshReadmores);
+  openModal();
+})();
+</script>
+</body>
+</html>
